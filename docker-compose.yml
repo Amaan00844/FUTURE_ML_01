@@ -1,0 +1,52 @@
+# Sales Forecasting Application - Docker Compose
+# Run with: docker-compose up --build
+
+version: '3.8'
+
+services:
+  # FastAPI Backend with ML Model
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: sales-forecast-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - ENV=production
+    volumes:
+      # Mount data directory for persistence (optional)
+      - ./backend/data:/app/data:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    networks:
+      - sales-network
+
+  # React Frontend Dashboard
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: sales-forecast-dashboard
+    ports:
+      - "5173:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - sales-network
+
+networks:
+  sales-network:
+    driver: bridge
+
+# Optional: Add volumes for data persistence
+# volumes:
+#   postgres_data:

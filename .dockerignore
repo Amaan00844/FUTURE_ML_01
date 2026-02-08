@@ -1,0 +1,51 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv
+venv/
+ENV/
+.eggs
+*.egg-info
+.pytest_cache
+
+# Node
+node_modules
+npm-debug.log
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build outputs
+dist
+build
+*.egg
+
+# Logs
+*.log
+logs/
+
+# Test files (not needed in Docker)
+test*.csv
+train.csv
+
+# Large data files (optional - remove if needed)
+# *.csv
+
+# Documentation
+docs/
+*.md
+!README.md
